@@ -1,0 +1,38 @@
+#include "Parser.h"
+#include "Commands/Command.h"
+#include "Commands/Echo.h"
+
+Parser* Parser::instance = nullptr;
+
+Parser *Parser::getInstance() {
+    if (instance == nullptr) {
+        instance = new Parser();
+    }
+
+    return instance;
+}
+
+void Parser::parse() {
+    while (true) {
+        cout << "$";
+        Command* command;
+        string input;
+        getline(cin, input);
+        istringstream iss(input);
+
+        string cmd, opt, arg;
+        iss >> cmd;
+        if (cmd == "echo") {
+            command = new Echo();
+        }
+        else {
+            continue;
+        }
+
+        if (command->validate(input)) {
+            command->setAttributes(iss);
+            command->execute();
+        }
+        delete command;
+    }
+}

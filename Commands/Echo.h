@@ -6,7 +6,9 @@ using namespace std;
 
 class Echo : public Command {
 public:
-    virtual void execute();
+    using Command::Command;
 
-    virtual bool validate();
+    void execute() override;
+
+    bool validate(string input) override;
 };

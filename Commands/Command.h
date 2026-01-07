@@ -10,32 +10,24 @@ using namespace std;
 
 class Command {
 public:
-    virtual ~Command();
-
-    Command(string opt, string arg)
-        :opt(opt), arg(arg), out(cout), owned_in(setIstream()), in(owned_in ? *owned_in : cin) {}
+    //Unosenje argumenata i opcija
+    void setAttributes(istringstream& iss);
 
     //Izvrsavanje
-    virtual void execute();
+    virtual void execute() = 0;
 
     //Proveravanje gresaka u pisanju komande
-    virtual bool validate();
+    virtual bool validate(string input) = 0;
 
 protected:
-    //Postavljanje ulaznog toka
-    unique_ptr<istream> setIstream();
-
-    //Postavljanje izlaznog toka
-    unique_ptr<ostream> setOstream();
-
     string opt;
     string arg;
 
     unique_ptr<ostream> owned_out;
-    ostream& out;
+    ostream *out = nullptr;
 
     unique_ptr<istream> owned_in;
-    istream& in;
+    istream *in = nullptr;
 
     ostream& err = cout;
 };

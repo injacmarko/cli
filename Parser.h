@@ -7,8 +7,11 @@ using namespace std;
 class Parser {
 public:
     static Parser* getInstance();
+
+    void parse();
+
 private:
-    Parser();
+    Parser() = default;
 
     static Parser* instance;
 };
