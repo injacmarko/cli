@@ -4,4 +4,9 @@ project(Interpreter)
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(Interpreter main.cpp
-        Commands/Command.h)
+        Commands/Command.h
+        Commands/Echo.h
+        Commands/Echo.cpp
+        Commands/Command.cpp
+        Parser.h
+        Parser.cpp)
