@@ -1,20 +1,12 @@
 #include "Echo.h"
 
 void Echo::execute() {
-    string echo;
-    if (in == &cin) {
-        string s;
-        while (getline(*in, s)) {
-            echo += s + "\n";
-        }
-        cin.clear();
-        *out << echo << endl;
+    string echo, s;
+    while (getline(*in, s)) {
+        echo += s + "\n";
     }
-    else {
-        while (getline(*in, echo)) {
-            *out << echo << endl;
-        }
-    }
+    cin.clear();
+    *out << echo;
 }
 
 bool Echo::validate(string input) {
@@ -27,7 +19,10 @@ bool Echo::validate(string input) {
         return false;
     }
     if (s.front() == '"') {
-        while (iss >> s && s.back() != '"') {}
+        while (s.back() != '"') {
+            if (iss >> s) continue;
+            break;
+        }
         if (s.back() != '"') {
             err << "Error: Wrong argument format" << endl;
             return false;
