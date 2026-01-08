@@ -9,4 +9,6 @@ add_executable(Interpreter main.cpp
         Commands/Echo.cpp
         Commands/Command.cpp
         Parser.h
-        Parser.cpp)
+        Parser.cpp
+        Commands/Time.h
+        Commands/Time.cpp)

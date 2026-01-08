@@ -1,6 +1,7 @@
 #include "Parser.h"
 #include "Commands/Command.h"
 #include "Commands/Echo.h"
+#include "Commands/Time.h"
 
 Parser* Parser::instance = nullptr;
 
@@ -24,6 +25,9 @@ void Parser::parse() {
         iss >> cmd;
         if (cmd == "echo") {
             command = new Echo();
+        }
+        else if (cmd == "time") {
+            command = new Time();
         }
         else {
             continue;

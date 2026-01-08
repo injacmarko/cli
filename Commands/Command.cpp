@@ -24,6 +24,7 @@ void Command::setAttributes(istringstream& iss) {
         }
     }
 
+    //Kasnije ce se implementirati preusmeravanje izlaznog toka
     out = &cout;
 
     in = owned_in ? owned_in.get() : &cin;
