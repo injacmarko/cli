@@ -10,4 +10,8 @@ public:
     bool setAndValidateAttributes(istringstream& iss) override;
 protected:
     string arg;
+
+    //Vlasnik ulaznog toka
+    unique_ptr<istream> owned_in;
+    istream *in = nullptr;
 };

@@ -1,7 +1,6 @@
 #pragma once
 
 #include "ArgCommand.h"
-#include "Command.h"
 
 using namespace std;
 

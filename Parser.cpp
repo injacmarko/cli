@@ -3,6 +3,7 @@
 #include "Commands/Date.h"
 #include "Commands/Echo.h"
 #include "Commands/Time.h"
+#include "Commands/Touch.h"
 
 Parser* Parser::instance = nullptr;
 
@@ -33,6 +34,9 @@ void Parser::parse() {
         else if (cmd == "date") {
             command = new Date();
         }
+        else if (cmd == "touch") {
+            command = new Touch();
+        }
         else {
             continue;
         }
@@ -41,5 +45,7 @@ void Parser::parse() {
             command->execute();
         }
         delete command;
+        
+        cout << endl;
     }
 }

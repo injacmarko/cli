@@ -8,10 +8,8 @@ bool Command::setAndValidateAttributes(istringstream& iss) {
         return false;
     }
 
-    //Kasnije ce se implementirati preusmeravanje tokova
+    //Kasnije ce se implementirati preusmeravanje toka
     out = &cout;
-
-    in = &cin;
 
     return true;
 }

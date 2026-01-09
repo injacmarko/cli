@@ -15,4 +15,6 @@ add_executable(Interpreter main.cpp
         Commands/Date.h
         Commands/ArgCommand.h
         Commands/ArgCommand.cpp
-        Commands/Date.cpp)
+        Commands/Date.cpp
+        Commands/Touch.h
+        Commands/Touch.cpp)

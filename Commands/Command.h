@@ -5,12 +5,15 @@
 #include <memory>
 #include <sstream>
 #include <fstream>
+#include <filesystem>
 
 using namespace std;
 
 //Komanda bez opcija i argumenta
 class Command {
 public:
+    virtual ~Command() = default;
+
     //Proveravanje ulaza i postavljanje polja
     virtual bool setAndValidateAttributes(istringstream& iss);
 
@@ -21,10 +24,6 @@ protected:
     //Vlasnik izlaznog toka
     unique_ptr<ostream> owned_out;
     ostream *out = nullptr;
-
-    //Vlasnik ulaznog toka
-    unique_ptr<istream> owned_in;
-    istream *in = nullptr;
 
     ostream& err = cout;
 };
