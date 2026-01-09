@@ -1,14 +1,13 @@
 #pragma once
 
+#include "ArgCommand.h"
 #include "Command.h"
 
 using namespace std;
 
-class Echo : public Command {
+class Echo : public ArgCommand {
 public:
-    using Command::Command;
+    using ArgCommand::ArgCommand;
 
     void execute() override;
-
-    bool validate(string input) override;
 };

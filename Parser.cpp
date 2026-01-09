@@ -1,5 +1,6 @@
 #include "Parser.h"
 #include "Commands/Command.h"
+#include "Commands/Date.h"
 #include "Commands/Echo.h"
 #include "Commands/Time.h"
 
@@ -29,12 +30,14 @@ void Parser::parse() {
         else if (cmd == "time") {
             command = new Time();
         }
+        else if (cmd == "date") {
+            command = new Date();
+        }
         else {
             continue;
         }
 
-        if (command->validate(input)) {
-            command->setAttributes(iss);
+        if (command->setAndValidateAttributes(iss)) {
             command->execute();
         }
         delete command;

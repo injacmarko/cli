@@ -11,4 +11,8 @@ add_executable(Interpreter main.cpp
         Parser.h
         Parser.cpp
         Commands/Time.h
-        Commands/Time.cpp)
+        Commands/Time.cpp
+        Commands/Date.h
+        Commands/ArgCommand.h
+        Commands/ArgCommand.cpp
+        Commands/Date.cpp)

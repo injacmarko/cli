@@ -2,30 +2,16 @@
 
 using namespace std;
 
-void Command::setAttributes(istringstream& iss) {
-    iss >> ws;
-    if (iss.peek() == '-') {
-        iss >> opt;
-    }
-    iss >> ws;
-    if (iss.peek() == '"') {
-        getline(iss, arg, '"');
-        getline(iss, arg, '"');
-
-        owned_in = make_unique<istringstream>(arg);
-    }
-    else {
-        iss >> arg;
-        if (arg.empty()) {
-            owned_in = nullptr;
-        }
-        else {
-            owned_in = make_unique<ifstream>(arg);
-        }
+bool Command::setAndValidateAttributes(istringstream& iss) {
+    if (string s; iss >> s) {
+        err << "Error: This command has no arguments or options." << endl;
+        return false;
     }
 
-    //Kasnije ce se implementirati preusmeravanje izlaznog toka
+    //Kasnije ce se implementirati preusmeravanje tokova
     out = &cout;
 
-    in = owned_in ? owned_in.get() : &cin;
+    in = &cin;
+
+    return true;
 }

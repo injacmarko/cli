@@ -8,6 +8,4 @@ public:
     using Command::Command;
 
     void execute() override;
-
-    bool validate(string input) override;
 };
