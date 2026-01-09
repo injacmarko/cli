@@ -4,7 +4,7 @@ using namespace std;
 
 bool Command::setAndValidateAttributes(istringstream& iss) {
     if (string s; iss >> s) {
-        err << "Error: This command has no arguments or options." << endl;
+        err << "Error: Options and arguments not supported for this command." << endl;
         return false;
     }
 

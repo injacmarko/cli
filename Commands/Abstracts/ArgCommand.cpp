@@ -1,11 +1,6 @@
 #include "ArgCommand.h"
 
-bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
-    iss >> ws;
-    if (iss.peek() == '-') {
-        err << "Error: Options not supported for this command" << endl;
-        return false;
-    }
+bool ArgCommand::setArg(istringstream& iss) {
     if (iss.peek() == '"') {
         getline(iss, arg, '"');
         getline(iss, arg, '"');
@@ -33,4 +28,14 @@ bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
     in = owned_in ? owned_in.get() : &cin;
 
     return true;
+}
+
+bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
+    iss >> ws;
+    if (iss.peek() == '-') {
+        err << "Error: Options not supported for this command" << endl;
+        return false;
+    }
+
+    return setArg(iss);
 }

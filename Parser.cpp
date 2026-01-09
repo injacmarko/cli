@@ -1,9 +1,10 @@
 #include "Parser.h"
-#include "Commands/Command.h"
+#include "Commands/Abstracts/Command.h"
 #include "Commands/Date.h"
 #include "Commands/Echo.h"
 #include "Commands/Time.h"
 #include "Commands/Touch.h"
+#include "Commands/Wc.h"
 
 Parser* Parser::instance = nullptr;
 
@@ -36,6 +37,9 @@ void Parser::parse() {
         }
         else if (cmd == "touch") {
             command = new Touch();
+        }
+        else if (cmd == "wc") {
+            command = new Wc();
         }
         else {
             continue;

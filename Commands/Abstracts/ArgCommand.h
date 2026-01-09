@@ -8,7 +8,10 @@ public:
     using Command::Command;
 
     bool setAndValidateAttributes(istringstream& iss) override;
+
 protected:
+    bool setArg(istringstream& iss);
+
     string arg;
 
     //Vlasnik ulaznog toka
