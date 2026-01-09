@@ -14,4 +14,6 @@ private:
     Parser() = default;
 
     static Parser* instance;
+
+    string ready = "$";
 };

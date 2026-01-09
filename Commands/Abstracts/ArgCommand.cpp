@@ -14,6 +14,10 @@ bool ArgCommand::setArg(istringstream& iss) {
         }
         else {
             owned_in = make_unique<ifstream>(arg);
+            if (!owned_in->good()) {
+                err << "Error: Failed to open file " << arg << "." << endl;
+                return false;
+            }
         }
     }
 
@@ -33,7 +37,7 @@ bool ArgCommand::setArg(istringstream& iss) {
 bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
     iss >> ws;
     if (iss.peek() == '-') {
-        err << "Error: Options not supported for this command" << endl;
+        err << "Error: Options not supported for this command." << endl;
         return false;
     }
 

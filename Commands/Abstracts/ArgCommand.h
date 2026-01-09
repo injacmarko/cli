@@ -10,7 +10,7 @@ public:
     bool setAndValidateAttributes(istringstream& iss) override;
 
 protected:
-    bool setArg(istringstream& iss);
+    virtual bool setArg(istringstream& iss);
 
     string arg;
 

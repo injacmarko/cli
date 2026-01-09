@@ -18,7 +18,7 @@ Parser *Parser::getInstance() {
 
 void Parser::parse() {
     while (true) {
-        cout << "$";
+        cout << ready;
         Command* command;
         string input;
         getline(cin, input);

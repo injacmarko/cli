@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Abstracts/ArgCommand.h"
+#include "Abstracts/FileArgCommand.h"
 
-class Touch : public ArgCommand {
+class Touch : public FileArgCommand {
 public:
-    using ArgCommand::ArgCommand;
+    using FileArgCommand::FileArgCommand;
 
     void execute() override;
 };
