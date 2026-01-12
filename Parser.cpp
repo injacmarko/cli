@@ -18,13 +18,13 @@ Parser *Parser::getInstance() {
 
 void Parser::parse() {
     while (true) {
-        cout << ready;
+        cout << ready << " ";
         Command* command;
         string input;
         getline(cin, input);
         istringstream iss(input);
 
-        string cmd, opt, arg;
+        string cmd;
         iss >> cmd;
         if (cmd == "echo") {
             command = new Echo();
