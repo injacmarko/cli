@@ -22,5 +22,7 @@ add_executable(Interpreter main.cpp
         Commands/Abstracts/OptArgCommand.cpp
         Commands/Wc.h
         Commands/Wc.cpp
-        Commands/Abstracts/FileArgCommand.h
-        Commands/Abstracts/FileArgCommand.cpp)
+        Commands/Abstracts/NoOutArgCommand.h
+        Commands/Abstracts/NoOutArgCommand.cpp
+        Commands/Prompt.h
+        Commands/Prompt.cpp)

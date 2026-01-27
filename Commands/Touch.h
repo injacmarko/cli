@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Abstracts/FileArgCommand.h"
+#include "Abstracts/NoOutArgCommand.h"
 
-class Touch : public FileArgCommand {
+class Touch : public NoOutArgCommand {
 public:
-    using FileArgCommand::FileArgCommand;
+    using NoOutArgCommand::NoOutArgCommand;
 
     string execute() override;
 

@@ -17,6 +17,9 @@ public:
     //Parsovanje ulaza
     void parseInput();
 
+    //Postavljanje ready znaka
+    void setReady(string ready);
+
 private:
     Parser() = default;
 

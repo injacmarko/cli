@@ -1,13 +1,19 @@
 #include "Parser.h"
 
+#include "Commands/Prompt.h"
+
 Parser* Parser::instance = nullptr;
 
-Parser *Parser::getInstance() {
+Parser* Parser::getInstance() {
     if (instance == nullptr) {
         instance = new Parser();
     }
 
     return instance;
+}
+
+void Parser::setReady(string ready) {
+    this->ready = ready;
 }
 
 Command* Parser::getCmd(string cmd) {
@@ -23,6 +29,8 @@ Command* Parser::getCmd(string cmd) {
         command = new Touch();
     } else if (cmd == "wc") {
         command = new Wc();
+    } else if (cmd == "prompt") {
+        command = new Prompt();
     } else {
         return nullptr;
     }

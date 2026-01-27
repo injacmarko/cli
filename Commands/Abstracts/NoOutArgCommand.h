@@ -2,8 +2,8 @@
 
 #include "ArgCommand.h"
 
-//Komanda sa iskljucivo fajl argumentom
-class FileArgCommand : public ArgCommand {
+//Komanda sa argumentom bez izlaznog toka
+class NoOutArgCommand : public ArgCommand {
 public:
     using ArgCommand::ArgCommand;
 

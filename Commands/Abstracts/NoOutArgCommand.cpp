@@ -1,10 +1,10 @@
-#include "FileArgCommand.h"
+#include "NoOutArgCommand.h"
 
-bool FileArgCommand::setArg(istringstream &iss) {
+bool NoOutArgCommand::setArg(istringstream &iss) {
     iss >> ws;
 
     if (!(iss >> arg)) {
-        err << "Error: Please provide a filename." << endl;
+        err << "Error: Please provide an argument." << endl;
         return false;
     }
     if (string s; iss >> s) {
@@ -15,7 +15,7 @@ bool FileArgCommand::setArg(istringstream &iss) {
     return true;
 }
 
-bool FileArgCommand::setAndValidateAttributes(istringstream &iss, string lastout, bool last) {
+bool NoOutArgCommand::setAndValidateAttributes(istringstream &iss, string lastout, bool last) {
     return Command::setAndValidateAttributes(iss, lastout, last);
 }
 
