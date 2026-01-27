@@ -18,7 +18,7 @@ public:
     virtual bool setAndValidateAttributes(istringstream& iss);
 
     //Proveravanje ulaza i postavljanje polja za komandu u cevovodu
-    virtual bool setAndValidateAttributes(istringstream& iss, string lastout);
+    virtual bool setAndValidateAttributes(istringstream& iss, string lastout, bool last);
 
     //Izbacivanje rezultata u outputstream
     virtual void executeOutput() = 0;
@@ -27,9 +27,12 @@ public:
     virtual string execute() = 0;
 
 protected:
+    bool setOut(istringstream& iss);
+
     //Vlasnik izlaznog toka
-    unique_ptr<ostream> owned_out;
+    unique_ptr<ostream> owned_out = nullptr;
     ostream *out = nullptr;
 
+    //Izlazni tok za greske
     ostream& err = cout;
 };

@@ -7,7 +7,7 @@ class FileArgCommand : public ArgCommand {
 public:
     using ArgCommand::ArgCommand;
 
-    bool setAndValidateAttributes(istringstream& iss, string lastout) override;
+    bool setAndValidateAttributes(istringstream& iss, string lastout, bool last) override;
 protected:
     bool setArg(istringstream &iss) override;
 };

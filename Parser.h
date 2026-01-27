@@ -24,7 +24,7 @@ private:
     void parseCmd(string cmdInput);
 
     //Parsovanje komandi u pipe-u
-    void parseCmdPipe(string cmdInput, bool first, bool last);
+    bool parseCmdPipe(string cmdInput, bool first, bool last);
 
     Command* getCmd(string cmd);
 

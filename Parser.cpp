@@ -47,7 +47,7 @@ void Parser::parseCmd(string cmdInput) {
     delete command;
 }
 
-void Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
+bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     istringstream iss(cmdInput);
 
     string cmd;
@@ -55,26 +55,33 @@ void Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     Command* command = getCmd(cmd);
     if (command == nullptr) {
         cout << "Nonexistent command: " << cmd << endl;
-        return;
+        return false;
     }
+
+    bool success = false;
 
     if (first) {
         if (command->setAndValidateAttributes(iss)) {
             lastout = command->execute();
+            success = true;
         }
     }
     else if (last) {
-        if (command->setAndValidateAttributes(iss, lastout)) {
+        if (command->setAndValidateAttributes(iss, lastout, true)) {
             command->executeOutput();
+            success = true;
         }
     }
     else {
-        if (command->setAndValidateAttributes(iss, lastout)) {
+        if (command->setAndValidateAttributes(iss, lastout, false)) {
             lastout = command->execute();
+            success = true;
         }
     }
 
     delete command;
+
+    return success;
 }
 
 void Parser::parseInput() {
@@ -86,7 +93,10 @@ void Parser::parseInput() {
     int cmdCount = 0;
     for (int i = 0; i < input.length(); i++) {
         if (input[i] == '|') {
-            parseCmdPipe(input.substr(0, i), cmdCount == 0, false);
+            if (!parseCmdPipe(input.substr(0, i), cmdCount == 0, false)) {
+                cout << endl;
+                return;
+            }
             input.erase(0, i + 1);
             i = 0;
 

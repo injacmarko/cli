@@ -7,10 +7,15 @@ bool FileArgCommand::setArg(istringstream &iss) {
         err << "Error: Please provide a filename." << endl;
         return false;
     }
+    if (string s; iss >> s) {
+        err << "Error: Too many arguments." << endl;
+        return false;
+    }
+
     return true;
 }
 
-bool FileArgCommand::setAndValidateAttributes(istringstream &iss, string lastout) {
-    return Command::setAndValidateAttributes(iss, lastout);
+bool FileArgCommand::setAndValidateAttributes(istringstream &iss, string lastout, bool last) {
+    return Command::setAndValidateAttributes(iss, lastout, last);
 }
 

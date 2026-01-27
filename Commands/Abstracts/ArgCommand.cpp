@@ -9,6 +9,8 @@ bool ArgCommand::setArg(istringstream& iss) {
     }
     else {
         iss >> arg;
+        if (arg[0] == '<') arg = arg.substr(1, arg.size() - 1);
+
         if (arg.empty()) {
             owned_in = nullptr;
         }
@@ -21,17 +23,9 @@ bool ArgCommand::setArg(istringstream& iss) {
         }
     }
 
-    if (string s; iss >> s) {
-        err << "Error: Too many arguments." << endl;
-        return false;
-    }
-
-    //Kasnije ce se implementirati preusmeravanje izlaznog toka
-    out = &cout;
-
     in = owned_in ? owned_in.get() : &cin;
 
-    return true;
+    return setOut(iss);
 }
 
 bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
@@ -44,11 +38,12 @@ bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
     return setArg(iss);
 }
 
-bool ArgCommand::setAndValidateAttributes(istringstream& iss, string lastout) {
-    iss >> ws;
-    if (iss.peek() == '-') {
-        err << "Error: Options not supported for this command." << endl;
-        return false;
+bool ArgCommand::setAndValidateAttributes(istringstream& iss, string lastout, bool last) {
+    if (!last) {
+        if (string s; iss >> s) {
+            err << "Error: Command in pipeline can't have arguments." << endl;
+            return false;
+        }
     }
 
     arg = lastout;
@@ -56,8 +51,6 @@ bool ArgCommand::setAndValidateAttributes(istringstream& iss, string lastout) {
     owned_in = make_unique<istringstream>(arg);
     in = owned_in.get();
 
-    out = &cout;
-
-    return true;
+    return setOut(iss);
 }
 

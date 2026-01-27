@@ -12,7 +12,7 @@ bool OptArgCommand::setAndValidateAttributes(istringstream& iss) {
     return setArg(iss);
 }
 
-bool OptArgCommand::setAndValidateAttributes(istringstream& iss, string lastout) {
+bool OptArgCommand::setAndValidateAttributes(istringstream& iss, string lastout, bool last) {
     iss >> ws;
     if (iss.peek() != '-') {
         err << "Error: No option provided.";
@@ -21,12 +21,17 @@ bool OptArgCommand::setAndValidateAttributes(istringstream& iss, string lastout)
 
     iss >> opt >> ws;
 
+    if (!last) {
+        if (string s; iss >> s) {
+            err << "Error: Command in pipeline can't have arguments." << endl;
+            return false;
+        }
+    }
+
     arg = lastout;
 
     owned_in = make_unique<istringstream>(arg);
     in = owned_in.get();
 
-    out = &cout;
-
-    return true;
+    return setOut(iss);
 }

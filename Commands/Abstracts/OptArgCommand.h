@@ -9,7 +9,7 @@ public:
 
     bool setAndValidateAttributes(istringstream& iss) override;
 
-    bool setAndValidateAttributes(istringstream& iss, string lastout) override;
+    bool setAndValidateAttributes(istringstream& iss, string lastout, bool last) override;
 
 protected:
     string opt;
