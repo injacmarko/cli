@@ -27,4 +27,6 @@ add_executable(Interpreter main.cpp
         Commands/Prompt.h
         Commands/Prompt.cpp
         Commands/Truncate.h
-        Commands/Truncate.cpp)
+        Commands/Truncate.cpp
+        Commands/Rm.h
+        Commands/Rm.cpp)
