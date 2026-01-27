@@ -9,4 +9,7 @@ public:
     string execute() override;
 
     void executeOutput() override;
+
+protected:
+    bool validateOpt() override;
 };

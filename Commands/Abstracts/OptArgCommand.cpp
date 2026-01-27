@@ -9,7 +9,7 @@ bool OptArgCommand::setAndValidateAttributes(istringstream& iss) {
 
     iss >> opt >> ws;
 
-    return setArg(iss);
+    return setArg(iss) && validateOpt();
 }
 
 bool OptArgCommand::setAndValidateAttributes(istringstream& iss, string lastout, bool last) {
@@ -33,5 +33,5 @@ bool OptArgCommand::setAndValidateAttributes(istringstream& iss, string lastout,
     owned_in = make_unique<istringstream>(arg);
     in = owned_in.get();
 
-    return setOut(iss);
+    return setOut(iss) && validateOpt();
 }

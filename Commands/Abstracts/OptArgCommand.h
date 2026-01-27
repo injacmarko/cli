@@ -12,5 +12,7 @@ public:
     bool setAndValidateAttributes(istringstream& iss, string lastout, bool last) override;
 
 protected:
+    virtual bool validateOpt() = 0;
+
     string opt;
 };

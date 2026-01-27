@@ -29,4 +29,6 @@ add_executable(Interpreter main.cpp
         Commands/Truncate.h
         Commands/Truncate.cpp
         Commands/Rm.h
-        Commands/Rm.cpp)
+        Commands/Rm.cpp
+        Commands/Head.h
+        Commands/Head.cpp)

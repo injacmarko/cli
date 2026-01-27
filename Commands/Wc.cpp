@@ -1,5 +1,15 @@
 #include "Wc.h"
 
+bool Wc::validateOpt() {
+    if (opt != "-w" && opt != "-c") {
+        err << "Error: Unknown option." << endl;
+        return false;
+    }
+
+    return true;
+}
+
+
 string Wc::execute() {
     int cnt = 0;
 
@@ -16,10 +26,6 @@ string Wc::execute() {
         while (in->get(c)) {
             cnt++;
         }
-    }
-    else {
-        err << "Error: " << opt << " is not a valid option." << endl;
-        return "";
     }
 
     in->clear();
