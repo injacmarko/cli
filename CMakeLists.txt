@@ -25,4 +25,6 @@ add_executable(Interpreter main.cpp
         Commands/Abstracts/NoOutArgCommand.h
         Commands/Abstracts/NoOutArgCommand.cpp
         Commands/Prompt.h
-        Commands/Prompt.cpp)
+        Commands/Prompt.cpp
+        Commands/Truncate.h
+        Commands/Truncate.cpp)

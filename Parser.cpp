@@ -1,6 +1,7 @@
 #include "Parser.h"
 
 #include "Commands/Prompt.h"
+#include "Commands/Truncate.h"
 
 Parser* Parser::instance = nullptr;
 
@@ -31,6 +32,8 @@ Command* Parser::getCmd(string cmd) {
         command = new Wc();
     } else if (cmd == "prompt") {
         command = new Prompt();
+    } else if (cmd == "truncate") {
+        command = new Truncate();
     } else {
         return nullptr;
     }
