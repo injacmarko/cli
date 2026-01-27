@@ -6,5 +6,7 @@ class Touch : public FileArgCommand {
 public:
     using FileArgCommand::FileArgCommand;
 
-    void execute() override;
+    string execute() override;
+
+    void executeOutput() override;
 };

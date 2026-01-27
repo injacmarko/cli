@@ -1,6 +1,6 @@
 #include "Touch.h"
 
-void Touch::execute() {
+string Touch::execute() {
     if (filesystem::exists(arg)) {
         err << "Error: File already exists." << endl;
     }
@@ -10,4 +10,10 @@ void Touch::execute() {
             err << "Error: Failed to create file." << endl;
         }
     }
+
+    return "";
+}
+
+void Touch::executeOutput() {
+    execute();
 }

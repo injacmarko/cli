@@ -43,3 +43,21 @@ bool ArgCommand::setAndValidateAttributes(istringstream &iss) {
 
     return setArg(iss);
 }
+
+bool ArgCommand::setAndValidateAttributes(istringstream& iss, string lastout) {
+    iss >> ws;
+    if (iss.peek() == '-') {
+        err << "Error: Options not supported for this command." << endl;
+        return false;
+    }
+
+    arg = lastout;
+
+    owned_in = make_unique<istringstream>(arg);
+    in = owned_in.get();
+
+    out = &cout;
+
+    return true;
+}
+

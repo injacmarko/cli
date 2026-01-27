@@ -1,10 +1,14 @@
 #include "Echo.h"
 
-void Echo::execute() {
+string Echo::execute() {
     string echo, s;
     while (getline(*in, s)) {
         echo += s + "\n";
     }
     cin.clear();
-    *out << echo;
+    return echo.substr(0, echo.length() - 1);
+}
+
+void Echo::executeOutput() {
+    *out << execute() << endl;
 }

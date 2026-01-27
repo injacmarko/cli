@@ -7,5 +7,7 @@ class Time : public Command {
 public:
     using Command::Command;
 
-    void execute() override;
+    string execute() override;
+
+    void executeOutput() override;
 };

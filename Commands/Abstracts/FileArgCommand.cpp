@@ -9,3 +9,8 @@ bool FileArgCommand::setArg(istringstream &iss) {
     }
     return true;
 }
+
+bool FileArgCommand::setAndValidateAttributes(istringstream &iss, string lastout) {
+    return Command::setAndValidateAttributes(iss, lastout);
+}
+

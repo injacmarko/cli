@@ -9,6 +9,8 @@ public:
 
     bool setAndValidateAttributes(istringstream& iss) override;
 
+    bool setAndValidateAttributes(istringstream& iss, string lastout) override;
+
 protected:
     virtual bool setArg(istringstream& iss);
 

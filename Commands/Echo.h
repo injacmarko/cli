@@ -8,5 +8,7 @@ class Echo : public ArgCommand {
 public:
     using ArgCommand::ArgCommand;
 
-    void execute() override;
+    string execute() override;
+
+    void executeOutput() override;
 };

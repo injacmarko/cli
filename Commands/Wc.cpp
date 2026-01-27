@@ -1,6 +1,6 @@
 #include "Wc.h"
 
-void Wc::execute() {
+string Wc::execute() {
     int cnt = 0;
 
     if (opt == "-w") {
@@ -19,9 +19,13 @@ void Wc::execute() {
     }
     else {
         err << "Error: " << opt << " is not a valid option." << endl;
-        return;
+        return "";
     }
 
     in->clear();
-    *out << cnt << endl;
+    return to_string(cnt);
+}
+
+void Wc::executeOutput() {
+    *out << execute() << endl;
 }

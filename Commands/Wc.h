@@ -6,5 +6,7 @@ class Wc : public OptArgCommand {
 public:
     using OptArgCommand::OptArgCommand;
 
-    void execute() override;
+    string execute() override;
+
+    void executeOutput() override;
 };

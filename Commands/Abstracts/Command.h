@@ -17,8 +17,14 @@ public:
     //Proveravanje ulaza i postavljanje polja
     virtual bool setAndValidateAttributes(istringstream& iss);
 
+    //Proveravanje ulaza i postavljanje polja za komandu u cevovodu
+    virtual bool setAndValidateAttributes(istringstream& iss, string lastout);
+
+    //Izbacivanje rezultata u outputstream
+    virtual void executeOutput() = 0;
+
     //Izvrsavanje
-    virtual void execute() = 0;
+    virtual string execute() = 0;
 
 protected:
     //Vlasnik izlaznog toka

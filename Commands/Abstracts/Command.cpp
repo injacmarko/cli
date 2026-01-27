@@ -13,3 +13,9 @@ bool Command::setAndValidateAttributes(istringstream& iss) {
 
     return true;
 }
+
+bool Command::setAndValidateAttributes(istringstream& iss, string lastout) {
+    err << "Error: Incorrect pipe usage." << endl;
+
+    return false;
+}
