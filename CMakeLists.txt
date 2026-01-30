@@ -31,4 +31,6 @@ add_executable(Interpreter main.cpp
         Commands/Rm.h
         Commands/Rm.cpp
         Commands/Head.h
-        Commands/Head.cpp)
+        Commands/Head.cpp
+        Commands/Tr.h
+        Commands/Tr.cpp)

@@ -11,6 +11,7 @@
 #include "Commands/Prompt.h"
 #include "Commands/Rm.h"
 #include "Commands/Truncate.h"
+#include "Commands/Tr.h"
 
 using namespace std;
 

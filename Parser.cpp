@@ -35,6 +35,8 @@ Command* Parser::getCmd(string cmd) {
         command = new Rm();
     } else if (cmd == "head") {
         command = new Head();
+    } else if (cmd == "tr") {
+        command = new Tr();
     } else {
         command = nullptr;
     }
