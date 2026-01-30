@@ -7,6 +7,10 @@
 #include "Commands/Time.h"
 #include "Commands/Touch.h"
 #include "Commands/Wc.h"
+#include "Commands/Head.h"
+#include "Commands/Prompt.h"
+#include "Commands/Rm.h"
+#include "Commands/Truncate.h"
 
 using namespace std;
 

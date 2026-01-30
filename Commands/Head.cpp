@@ -24,11 +24,12 @@ string Head::execute() {
 
     string output, s;
     for (int i = 0; i < n; i++) {
-        getline(*in, s);
-        output += s;
+        if (getline(*in, s)) {
+            output += s + "\n";
+        }
     }
 
-    return output;
+    return output.substr(0, output.length() - 1);
 }
 
 void Head::executeOutput() {
