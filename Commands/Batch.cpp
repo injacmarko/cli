@@ -3,6 +3,11 @@
 #include "../Parser.h"
 
 string Batch::execute() {
+    if (!filesystem::exists(arg)) {
+        err << "Error: File " << arg << " does not exist." << endl;
+        return "";
+    }
+
     owned_in = make_unique<ifstream>(arg);
     in = owned_in.get();
 

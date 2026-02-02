@@ -77,7 +77,7 @@ bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     bool success = false;
 
     if (first) {
-        if (command->setAndValidateAttributes(iss)) {
+        if (command->setAndValidateFirst(iss)) {
             lastout = command->execute();
             success = true;
         }

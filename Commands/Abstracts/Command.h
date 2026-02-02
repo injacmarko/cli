@@ -20,6 +20,9 @@ public:
     //Proveravanje ulaza i postavljanje polja za komandu u cevovodu
     virtual bool setAndValidateAttributes(istringstream& iss, string lastout, bool last);
 
+    //Proveravanje ulaza i postavljanje polja za prvu komandu u cevovodu
+    virtual bool setAndValidateFirst(istringstream& iss);
+
     //Izbacivanje rezultata u outputstream
     virtual void executeOutput() = 0;
 

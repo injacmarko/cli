@@ -19,3 +19,7 @@ bool NoOutArgCommand::setAndValidateAttributes(istringstream &iss, string lastou
     return Command::setAndValidateAttributes(iss, lastout, last);
 }
 
+bool NoOutArgCommand::setAndValidateFirst(istringstream &iss) {
+    err << "Error: Command with no output can only be at the end of the pipe." << endl;
+    return false;
+}
