@@ -37,6 +37,8 @@ Command* Parser::getCmd(string cmd) {
         command = new Head();
     } else if (cmd == "tr") {
         command = new Tr();
+    } else if (cmd == "batch") {
+        command = new Batch();
     } else {
         command = nullptr;
     }
@@ -98,11 +100,7 @@ bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     return success;
 }
 
-void Parser::parseInput() {
-    cout << ready << " ";
-    string input;
-    getline(cin, input);
-
+void Parser::parseInput(string input) {
     bool pipe = false;
     int cmdCount = 0;
     for (int i = 0; i < input.length(); i++) {
@@ -124,3 +122,11 @@ void Parser::parseInput() {
 
     cout << endl;
 }
+
+string Parser::getInput() {
+    cout << ready << " ";
+    string input;
+    getline(cin, input);
+    return input;
+}
+

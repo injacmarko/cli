@@ -33,4 +33,6 @@ add_executable(Interpreter main.cpp
         Commands/Head.h
         Commands/Head.cpp
         Commands/Tr.h
-        Commands/Tr.cpp)
+        Commands/Tr.cpp
+        Commands/Batch.h
+        Commands/Batch.cpp)
