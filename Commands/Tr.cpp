@@ -6,15 +6,23 @@ int Tr::setWhatWith(istringstream &iss) {
         err << "Error: Please provide string to replace." << endl;
         return 0;
     }
+    iss.get();
+
     if (iss.peek() == '"') {
-        getline(iss, what, '-');
-        getline(iss, what, '"');
-        getline(iss, what, '"');
+        char c;
+        iss.get();
+
+        while (iss.get(c)) {
+            what += c;
+            if (c == '"') break;
+        }
 
         if (what[what.length() - 1] != '"') {
             err << "Error: Strings need to be in quotes." << endl;
             return 0;
         }
+
+        what = what.substr(0, what.length() - 1);
     }
     else {
         err << "Error: Strings need to be in quotes." << endl;
@@ -27,17 +35,20 @@ int Tr::setWhatWith(istringstream &iss) {
     }
 
     if (iss.peek() == '"') {
-        getline(iss, with, '"');
-        getline(iss, with, '"');
+        char c;
+        iss.get();
+
+        while (iss.get(c)) {
+            with += c;
+            if (c == '"') break;
+        }
 
         if (with[with.length() - 1] != '"') {
             err << "Error: Strings need to be in quotes." << endl;
             return 0;
         }
-    }
-    else {
-        err << "Error: Strings need to be in quotes." << endl;
-        return 0;
+
+        with = with.substr(0, with.length() - 1);
     }
 
     return 2;
@@ -46,8 +57,20 @@ int Tr::setWhatWith(istringstream &iss) {
 
 bool Tr::setArg(istringstream& iss) {
     if (iss.peek() == '"') {
-        getline(iss, arg, '"');
-        getline(iss, arg, '"');
+        char c;
+        iss.get();
+
+        while (iss.get(c)) {
+            arg += c;
+            if (c == '"') break;
+        }
+
+        if (arg[arg.length()-1] != '"') {
+            err << "Error: Wrong format." << endl;
+            return false;
+        }
+
+        arg = arg.substr(0, arg.length()-1);
 
         owned_in = make_unique<istringstream>(arg);
     }
@@ -120,6 +143,7 @@ string Tr::execute() {
 
             if (j == what.length()) {
                 s.replace(i-j+1, what.length(), with);
+                i = i - j + with.length();
                 j = 0;
             }
         }

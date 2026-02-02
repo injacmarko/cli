@@ -2,8 +2,20 @@
 
 bool ArgCommand::setArg(istringstream& iss) {
     if (iss.peek() == '"') {
-        getline(iss, arg, '"');
-        getline(iss, arg, '"');
+        char c;
+        iss.get();
+
+        while (iss.get(c)) {
+            arg += c;
+            if (c == '"') break;
+        }
+
+        if (arg[arg.length()-1] != '"') {
+            err << "Error: Wrong format." << endl;
+            return false;
+        }
+
+        arg = arg.substr(0, arg.length()-1);
 
         owned_in = make_unique<istringstream>(arg);
     }
