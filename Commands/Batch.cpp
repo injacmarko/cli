@@ -13,13 +13,13 @@ string Batch::execute() {
 
     string l;
     while (getline(*in, l)) {
-        Parser::getInstance()->parseInput(l);
+        Parser::getInstance()->parseInput(l, true);
     }
 
-    return "";
+    return Parser::getInstance()->getBatchOutput();
 }
 
 void Batch::executeOutput() {
-    execute();
+    *out << execute();
 }
 

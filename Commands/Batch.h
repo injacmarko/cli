@@ -2,9 +2,9 @@
 
 #include "Abstracts/NoOutArgCommand.h"
 
-class Batch : public NoOutArgCommand {
+class Batch : public ArgCommand {
 public:
-    using NoOutArgCommand::NoOutArgCommand;
+    using ArgCommand::ArgCommand;
 
     string execute() override;
 

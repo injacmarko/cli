@@ -24,25 +24,29 @@ public:
     string getInput();
 
     //Parsovanje ulaza
-    void parseInput(string input);
+    void parseInput(string input, bool batch);
 
     //Postavljanje ready znaka
     void setReady(string ready);
+
+    string getBatchOutput();
 
 private:
     Parser() = default;
 
     //Parsovanje komandi
-    void parseCmd(string cmdInput);
+    void parseCmd(string cmdInput, bool batch);
 
     //Parsovanje komandi u pipe-u
-    bool parseCmdPipe(string cmdInput, bool first, bool last);
+    bool parseCmdPipe(string cmdInput, bool first, bool last, bool batch);
 
     Command* getCmd(string cmd);
 
     static Parser* instance;
 
     string lastout;
+
+    string batchOutput;
 
     string ready = "$";
 };

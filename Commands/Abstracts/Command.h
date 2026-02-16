@@ -29,6 +29,9 @@ public:
     //Izvrsavanje
     virtual string execute() = 0;
 
+    //Provera da li ima redirekciju
+    bool checkOut();
+
 protected:
     bool setOut(istringstream& iss);
 

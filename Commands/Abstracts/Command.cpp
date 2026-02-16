@@ -59,3 +59,8 @@ bool Command::setAndValidateAttributes(istringstream& iss, string lastout, bool 
 bool Command::setAndValidateFirst(istringstream& iss) {
     return setAndValidateAttributes(iss);
 }
+
+bool Command::checkOut() {
+    return out != &cout;
+}
+

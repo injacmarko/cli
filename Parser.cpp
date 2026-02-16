@@ -46,7 +46,7 @@ Command* Parser::getCmd(string cmd) {
     return command;
 }
 
-void Parser::parseCmd(string cmdInput) {
+void Parser::parseCmd(string cmdInput, bool batch) {
     istringstream iss(cmdInput);
 
     string cmd;
@@ -58,12 +58,20 @@ void Parser::parseCmd(string cmdInput) {
     }
 
     if (command->setAndValidateAttributes(iss)) {
-        command->executeOutput();
+        if (batch) {
+            if (command->checkOut()) {
+                command->executeOutput();
+            }
+            else {
+                batchOutput += command->execute() + "\n";
+            }
+        }
+        else command->executeOutput();
     }
     delete command;
 }
 
-bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
+bool Parser::parseCmdPipe(string cmdInput, bool first, bool last, bool batch) {
     istringstream iss(cmdInput);
 
     string cmd;
@@ -84,7 +92,17 @@ bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     }
     else if (last) {
         if (command->setAndValidateAttributes(iss, lastout, true)) {
-            command->executeOutput();
+            if (batch) {
+                if (command->checkOut()) {
+                    command->executeOutput();
+                }
+                else {
+                    batchOutput += command->execute() + "\n";
+                }
+            }
+            else {
+                command->executeOutput();
+            }
             success = true;
         }
     }
@@ -100,12 +118,12 @@ bool Parser::parseCmdPipe(string cmdInput, bool first, bool last) {
     return success;
 }
 
-void Parser::parseInput(string input) {
+void Parser::parseInput(string input, bool batch) {
     bool pipe = false;
     int cmdCount = 0;
     for (int i = 0; i < input.length(); i++) {
         if (input[i] == '|') {
-            if (!parseCmdPipe(input.substr(0, i), cmdCount == 0, false)) {
+            if (!parseCmdPipe(input.substr(0, i), cmdCount == 0, false, batch)) {
                 cout << endl;
                 return;
             }
@@ -117,16 +135,21 @@ void Parser::parseInput(string input) {
         }
     }
 
-    if (pipe) parseCmdPipe(input, false, true);
-    else parseCmd(input);
+    if (pipe) parseCmdPipe(input, false, true, batch);
+    else parseCmd(input, batch);
 
     cout << endl;
 }
 
 string Parser::getInput() {
-    cout << ready << " ";
+    cout << endl << ready << " ";
     string input;
     getline(cin, input);
     return input;
 }
+
+string Parser::getBatchOutput() {
+    return batchOutput;
+}
+
 

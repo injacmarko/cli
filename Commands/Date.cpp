@@ -7,5 +7,5 @@ string Date::execute() {
 }
 
 void Date::executeOutput() {
-    *out << execute() << endl;
+    *out << execute();
 }

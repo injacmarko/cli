@@ -74,6 +74,10 @@ bool Tr::setArg(istringstream& iss) {
 
         owned_in = make_unique<istringstream>(arg);
     }
+    else if (iss.peek() == '-') {
+        owned_in = nullptr;
+        arg = "";
+    }
     else {
         iss >> arg;
         if (arg[0] == '<') arg = arg.substr(1, arg.size() - 1);
@@ -99,6 +103,12 @@ bool Tr::setArg(istringstream& iss) {
         default: return false;
     }
 }
+
+bool Tr::setAndValidateAttributes(istringstream &iss) {
+    iss >> ws;
+    return setArg(iss);
+}
+
 
 bool Tr::setAndValidateAttributes(istringstream &iss, string lastout, bool last) {
     iss >> ws;
@@ -151,10 +161,11 @@ string Tr::execute() {
         out += s + "\n";
     }
 
+    cin.clear();
     return out.substr(0, out.size()-1);
 }
 
 void Tr::executeOutput() {
-    *out << execute() << endl;
+    *out << execute();
 }
 

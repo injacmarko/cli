@@ -10,5 +10,5 @@ string Echo::execute() {
 }
 
 void Echo::executeOutput() {
-    *out << execute() << endl;
+    *out << execute();
 }

@@ -28,10 +28,10 @@ string Wc::execute() {
         }
     }
 
-    in->clear();
+    cin.clear();
     return to_string(cnt);
 }
 
 void Wc::executeOutput() {
-    *out << execute() << endl;
+    *out << execute();
 }

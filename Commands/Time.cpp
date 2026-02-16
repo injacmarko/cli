@@ -13,5 +13,5 @@ string Time::execute() {
 }
 
 void Time::executeOutput() {
-    *out << execute() << endl;
+    *out << execute();
 }

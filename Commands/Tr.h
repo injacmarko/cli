@@ -12,6 +12,8 @@ public:
 
     bool setAndValidateAttributes(istringstream &iss, string lastout, bool last) override;
 
+    bool setAndValidateAttributes(istringstream &iss) override;
+
 protected:
     bool setArg(istringstream& iss) override;
 
