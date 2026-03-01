@@ -10,7 +10,7 @@ string Prompt::execute() {
 
     arg = arg.substr(0, arg.length()-1);
 
-    Parser::getInstance()->setReady(arg);
+    Parser::setReady(arg);
 
     return "";
 }

@@ -1,8 +1,10 @@
 #include "Parser.h"
 
 int main() {
+    Parser parser;
+
     while (true) {
-        Parser::getInstance()->parseInput(Parser::getInstance()->getInput(), false);
+        parser.parseInput(parser.getInput());
     }
 
     return 0;

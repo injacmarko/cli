@@ -18,35 +18,25 @@ using namespace std;
 
 class Parser {
 public:
-    static Parser* getInstance();
-
     //Dobijanje ulaza sa komandne linije
     string getInput();
 
     //Parsovanje ulaza
-    void parseInput(string input, bool batch);
+    void parseInput(string input);
 
     //Postavljanje ready znaka
-    void setReady(string ready);
+    static void setReady(string ready);
 
-    string getBatchOutput();
-
-private:
-    Parser() = default;
-
+protected:
     //Parsovanje komandi
-    void parseCmd(string cmdInput, bool batch);
+    virtual void parseCmd(string cmdInput);
 
     //Parsovanje komandi u pipe-u
-    bool parseCmdPipe(string cmdInput, bool first, bool last, bool batch);
+    virtual bool parseCmdPipe(string cmdInput, bool first, bool last);
 
     Command* getCmd(string cmd);
 
-    static Parser* instance;
-
     string lastout;
 
-    string batchOutput;
-
-    string ready = "$";
+    static string ready;
 };

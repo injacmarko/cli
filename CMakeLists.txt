@@ -35,4 +35,6 @@ add_executable(Interpreter main.cpp
         Commands/Tr.h
         Commands/Tr.cpp
         Commands/Batch.h
-        Commands/Batch.cpp)
+        Commands/Batch.cpp
+        BatchParser.h
+        BatchParser.cpp)

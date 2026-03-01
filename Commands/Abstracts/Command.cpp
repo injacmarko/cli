@@ -60,7 +60,7 @@ bool Command::setAndValidateFirst(istringstream& iss) {
     return setAndValidateAttributes(iss);
 }
 
-bool Command::checkOut() {
+bool Command::hasRedirect() {
     return out != &cout;
 }
 

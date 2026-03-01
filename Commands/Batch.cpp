@@ -1,5 +1,6 @@
 #include "Batch.h"
 
+#include "../BatchParser.h"
 #include "../Parser.h"
 
 string Batch::execute() {
@@ -11,12 +12,14 @@ string Batch::execute() {
     owned_in = make_unique<ifstream>(arg);
     in = owned_in.get();
 
+    BatchParser* bp = new BatchParser();
+
     string l;
     while (getline(*in, l)) {
-        Parser::getInstance()->parseInput(l, true);
+        bp->parseInput(l);
     }
 
-    return Parser::getInstance()->getBatchOutput();
+    return bp->getOutput();
 }
 
 void Batch::executeOutput() {

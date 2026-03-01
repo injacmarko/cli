@@ -30,7 +30,7 @@ public:
     virtual string execute() = 0;
 
     //Provera da li ima redirekciju
-    bool checkOut();
+    bool hasRedirect();
 
 protected:
     bool setOut(istringstream& iss);
